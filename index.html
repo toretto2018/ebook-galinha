@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="E-book Criação Fácil — Galinhas Poedeiras Caipiras em Pequenos Espaços. 16 capítulos e mais de 70 páginas com tudo que você precisa para produzir ovos caipiras frescos e saudáveis no seu próprio quintal.">
+<title>Criação Fácil — Galinhas Poedeiras Caipiras | Fazendinha de Quintal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="ovos diversos em uma cesta.jpeg">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#1e5e32;
+  --g2:#2a7a42;
+  --g3:#164428;
+  --g4:#0d2318;
+  --white:#fff;
+  --cream:#f7f4ef;
+  --dark:#111810;
+  --mid:#4a4a4a;
+  --red:#dc2626;
+  --green-bright:#22c55e;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ANIMATIONS */
+.ao{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease}
+.ao.v{opacity:1;transform:translateY(0)}
+.ao-r{opacity:0;transform:translateX(44px);transition:opacity .65s ease,transform .65s ease}
+.ao-r.v{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* CTA BUTTONS */
+.btn{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  padding:18px 34px;border-radius:12px;border:none;cursor:pointer;
+  transition:all .25s ease;
+  background:var(--green-bright);color:var(--white);
+  box-shadow:0 4px 22px rgba(34,197,94,.45);
+}
+.btn:hover{background:#16a34a;transform:translateY(-2px);box-shadow:0 8px 32px rgba(34,197,94,.55)}
+.btn:active{transform:translateY(0)}
+.btn-white{background:var(--white);color:var(--g);box-shadow:0 4px 22px rgba(0,0,0,.18)}
+.btn-white:hover{background:#f0fdf4;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+@keyframes pulse{0%,100%{box-shadow:0 4px 22px rgba(34,197,94,.45)}50%{box-shadow:0 4px 36px rgba(34,197,94,.75)}}
+.btn-pulse{animation:pulse 2.2s ease-in-out infinite}
+
+/* ── 1. HEADER ── */
+#hdr{position:sticky;top:0;z-index:999;background:var(--g);box-shadow:0 2px 24px rgba(0,0,0,.3)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1180px;margin:0 auto}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.logo-txt{font-size:1.2rem;font-weight:800;color:var(--white);letter-spacing:-.02em;line-height:1.2}
+.logo-sub{display:block;font-size:.68rem;font-weight:400;opacity:.7;letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+.hdr-btn{display:inline-block;background:var(--white);color:var(--g);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:9px 20px;border-radius:100px;white-space:nowrap;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.hdr-btn:hover{background:#f0fdf4;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+
+/* ── 2. HERO ── */
+#hero{position:relative;min-height:88vh;display:flex;align-items:center;background:var(--g4);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('ovos diversos em uma cesta.jpeg') center/cover no-repeat;opacity:.3}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(130deg,rgba(10,30,15,.95) 0%,rgba(20,70,35,.75) 55%,rgba(0,0,0,.45) 100%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:90px 28px;max-width:1180px;margin:0 auto;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fbbf24;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:100px;margin-bottom:24px}
+.hero-h1{font-size:clamp(2rem,4vw,3.3rem);font-weight:800;color:var(--white);line-height:1.13;margin-bottom:20px;letter-spacing:-.03em}
+.hero-h1 em{font-style:normal;color:#86efac}
+.hero-sub{font-size:clamp(.95rem,1.4vw,1.1rem);color:rgba(255,255,255,.82);line-height:1.75;margin-bottom:36px}
+.hero-sub strong{color:#86efac;font-weight:600}
+.hero-meta{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
+.hero-meta-item{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.68);font-size:.83rem}
+.hero-meta-item svg{color:var(--green-bright);flex-shrink:0}
+.hero-right{display:flex;justify-content:center;align-items:center}
+.book-wrap{position:relative;width:100%}
+.book-img-wrap{position:relative;display:block}
+.book-ebook{width:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 32px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transform:perspective(1000px) rotateY(-8deg) rotateX(2deg);transition:transform .4s ease;display:block}
+.book-wrap:hover .book-ebook{transform:perspective(1000px) rotateY(-3deg) rotateX(1deg) scale(1.02)}
+.book-tag{position:absolute;top:-14px;right:-14px;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;padding:9px 14px;border-radius:100px;box-shadow:0 4px 16px rgba(220,38,38,.55);letter-spacing:.03em;text-transform:uppercase}
+.book-overlay{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2}
+.book-badge{background:#fff;color:#1e5e32;border:1px solid rgba(0,0,0,.1);font-size:14px;font-weight:700;padding:10px 16px;border-radius:100px;white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.35);line-height:1;display:inline-flex;align-items:center;gap:8px}
+.book-badge-logo{height:28px;width:28px;object-fit:contain;display:block;flex-shrink:0}
+
+/* ── 3. SOCIAL PROOF ── */
+#sproof{background:var(--g);padding:26px 28px}
+.sproof-in{max-width:1180px;margin:0 auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:14px;padding:10px 32px}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.2)}
+.stat-ico{line-height:1;display:flex;align-items:center;justify-content:center}
+.stat-n{font-size:1.55rem;font-weight:800;color:#fff;line-height:1}
+.stat-l{font-size:.8rem;color:rgba(255,255,255,.72);margin-top:2px}
+
+/* ── 5. O QUE VAI APRENDER ── */
+#learn{background:var(--cream);padding:88px 28px}
+.sec-hdr{text-align:center;margin-bottom:52px}
+.sec-eye{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.sec-h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;color:var(--dark);letter-spacing:-.03em;line-height:1.2}
+.sec-p{margin-top:14px;font-size:1.02rem;color:var(--mid);line-height:1.75;max-width:560px;margin-left:auto;margin-right:auto}
+.learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1180px;margin:0 auto}
+.lcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);transition:transform .3s ease,box-shadow .3s ease}
+.lcard:hover{transform:translateY(-7px);box-shadow:0 14px 44px rgba(0,0,0,.14)}
+.lcard-img{height:176px;overflow:hidden}
+.lcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.lcard:hover .lcard-img img{transform:scale(1.07)}
+.lcard-body{padding:20px}
+.lcard-title{font-size:.95rem;font-weight:600;color:var(--dark);line-height:1.55}
+
+/* ── 6. PARA QUEM É ── */
+#forwho{background:#fff;padding:88px 28px}
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:960px;margin:0 auto}
+.fw-card{background:var(--cream);border-radius:20px;overflow:hidden;border:2px solid transparent;transition:all .3s ease}
+.fw-card:hover{border-color:var(--g);background:#f0fdf4;transform:translateY(-5px);box-shadow:0 10px 36px rgba(30,94,50,.1)}
+.fw-img{height:180px;overflow:hidden}
+.fw-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.fw-card:hover .fw-img img{transform:scale(1.06)}
+.fw-body{padding:24px 24px 28px;text-align:center}
+.fw-title{font-size:.97rem;font-weight:500;color:var(--dark);line-height:1.6}
+
+/* ── CAPÍTULOS ── */
+#chapters{background:var(--white);padding:88px 28px}
+.chap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto}
+.chap-item{background:var(--cream);border-radius:12px;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 1px 6px rgba(0,0,0,.05);transition:box-shadow .25s ease,transform .25s ease}
+.chap-item:hover{box-shadow:0 4px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+.chap-num{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.chap-title{font-size:.93rem;font-weight:500;color:var(--dark);line-height:1.55}
+@media(max-width:600px){.chap-grid{grid-template-columns:1fr}}
+
+/* ── 7. DEPOIMENTOS ── */
+#testem{background:var(--cream);padding:88px 28px}
+.test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1020px;margin:0 auto}
+.tcard{background:#fff;border-radius:20px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,.07);position:relative;transition:transform .3s ease,box-shadow .3s ease}
+.tcard:hover{transform:translateY(-5px);box-shadow:0 12px 44px rgba(0,0,0,.13)}
+.tcard-qmark{position:absolute;top:20px;right:24px;font-size:5rem;color:#e8f5e9;font-family:Georgia,serif;line-height:1;pointer-events:none}
+.tcard-stars{color:#f59e0b;font-size:.95rem;letter-spacing:2px;margin-bottom:14px}
+.tcard-quote{font-size:.96rem;line-height:1.8;color:var(--mid);margin-bottom:22px;position:relative;z-index:1}
+.tcard-author{display:flex;align-items:center;gap:14px}
+.tcard-av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2.5px solid #bbf7d0}
+.tcard-av img{width:100%;height:100%;object-fit:cover}
+.tcard-name{font-size:.93rem;font-weight:700;color:var(--dark)}
+.tcard-role{font-size:.8rem;color:var(--g);font-weight:500;text-transform:capitalize;margin-top:1px}
+.tcard-city{font-size:.74rem;color:#b0b0b0;margin-top:2px}
+
+/* ── ANTES x DEPOIS ── */
+#before-after{background:var(--white);padding:88px 28px}
+.ba-inner{max-width:900px;margin:0 auto}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ba-col{border-radius:20px;padding:40px 36px}
+.ba-col-before{background:#fff5f5;border:1.5px solid #fecaca}
+.ba-col-after{background:#f0fdf4;border:1.5px solid #bbf7d0}
+.ba-title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.ba-col-before .ba-title{color:#dc2626}
+.ba-col-after .ba-title{color:var(--g)}
+.ba-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ba-item{font-size:.97rem;line-height:1.65;color:var(--dark);display:flex;align-items:flex-start;gap:10px}
+.ba-item span{flex-shrink:0;font-size:1rem;margin-top:1px}
+@media(max-width:620px){.ba-grid{grid-template-columns:1fr}}
+
+/* ── 8. AUTOR ── */
+#author{background:#fff;padding:88px 28px}
+.author-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:52px;background:#f0fdf4;border-radius:24px;padding:48px;border:1px solid #bbf7d0}
+.author-ph{flex-shrink:0;width:180px;height:180px;border-radius:50%;overflow:hidden;border:4px solid var(--g);box-shadow:0 8px 36px rgba(30,94,50,.28)}
+.author-ph img{width:100%;height:100%;object-fit:cover}
+.author-tag{display:inline-block;background:var(--g);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:100px;margin-bottom:14px}
+.author-name{font-size:1.8rem;font-weight:800;color:var(--dark);letter-spacing:-.025em;margin-bottom:14px}
+.author-bio{font-size:.96rem;color:var(--mid);line-height:1.82}
+
+/* ── 9. PREÇO ── */
+#price{background:var(--g);padding:88px 28px;text-align:center}
+.price-anchor{font-size:1.05rem;color:rgba(255,255,255,.85);max-width:580px;margin:0 auto 36px;line-height:1.75}
+.price-lbl{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.price-val{font-size:clamp(3.2rem,8vw,5.5rem);font-weight:800;color:#fff;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
+.price-inst{font-size:1rem;color:rgba(255,255,255,.72);margin-bottom:16px}
+.price-ctx{font-size:.88rem;color:rgba(255,255,255,.55);margin-bottom:16px;line-height:1.6;font-style:italic}
+.price-btn-wrap{margin-bottom:36px}
+.price-btn-wrap .btn{font-size:1.05rem;padding:20px 42px}
+.price-seals{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+.price-seal{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.9);font-size:.9rem;font-weight:500}
+.price-launch{display:inline-block;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:16px;box-shadow:0 2px 12px rgba(220,38,38,.45)}
+.price-old{text-decoration:line-through;opacity:.5;font-size:.75em;font-weight:400;letter-spacing:0;margin-left:4px}
+
+/* ── 10. GARANTIA ── */
+#guarantee{background:#fff;padding:88px 28px}
+.guar-in{max-width:680px;margin:0 auto;text-align:center}
+.guar-ico{width:84px;height:84px;margin:0 auto 26px}
+.guar-h2{font-size:1.85rem;font-weight:800;color:var(--dark);margin-bottom:16px;letter-spacing:-.025em}
+.guar-txt{font-size:1.04rem;color:var(--mid);line-height:1.85}
+
+/* ── 11. FAQ ── */
+#faq{background:var(--cream);padding:88px 28px}
+.faq-list{max-width:760px;margin:0 auto}
+.fitem{background:#fff;border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.06);transition:box-shadow .3s}
+.fitem.open{box-shadow:0 5px 24px rgba(30,94,50,.13)}
+.fq{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;cursor:pointer;user-select:none;gap:16px}
+.fq-txt{font-size:.99rem;font-weight:600;color:var(--dark);line-height:1.4}
+.fq-ico{flex-shrink:0;width:28px;height:28px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--g);transition:transform .3s,background .3s}
+.fitem.open .fq-ico{transform:rotate(45deg);background:var(--g);color:#fff}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.fitem.open .fa{max-height:280px}
+.fa-in{padding:0 24px 22px;font-size:.96rem;color:var(--mid);line-height:1.8}
+
+/* ── 12. CTA FINAL ── */
+#cta-final{background:linear-gradient(135deg,var(--g3) 0%,var(--g) 55%,var(--g2) 100%);padding:108px 28px;text-align:center;position:relative;overflow:hidden}
+#cta-final::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.03)}
+#cta-final::after{content:'';position:absolute;bottom:-100px;left:-80px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.03)}
+.cf-h2{font-size:clamp(1.85rem,4vw,3.1rem);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:14px;position:relative;z-index:1}
+.cf-sub{font-size:1.04rem;color:rgba(255,255,255,.78);margin-bottom:44px;position:relative;z-index:1}
+.cf-btn-w{position:relative;z-index:1}
+.cf-btn-w .btn{font-size:1.1rem;padding:22px 48px}
+
+/* ── 13. FOOTER ── */
+#footer{background:var(--g4);padding:26px 28px;text-align:center}
+.footer-p{font-size:.83rem;color:rgba(255,255,255,.45)}
+
+/* ── STICKY SIDEBAR (desktop) ── */
+#sticky-sidebar{position:fixed;right:20px;top:50%;transform:translateY(-50%) translateX(calc(100% + 28px));width:220px;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.16);padding:18px;z-index:800;transition:transform .4s cubic-bezier(.22,.61,.36,1);display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#sticky-sidebar.show{transform:translateY(-50%) translateX(0)}
+@media(min-width:1024px){#sticky-sidebar{display:flex}}
+.sbar-close{position:absolute;top:8px;right:10px;background:none;border:none;cursor:pointer;color:#bbb;font-size:.95rem;line-height:1;padding:4px 6px;transition:color .2s}
+.sbar-close:hover{color:var(--dark)}
+.sbar-img{width:100%;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.sbar-label{font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#aaa}
+.sbar-old{font-size:.8rem;color:#bbb;text-decoration:line-through;line-height:1}
+.sbar-price{font-size:1.65rem;font-weight:800;color:var(--g);line-height:1;letter-spacing:-.03em}
+.sbar-btn{display:block;width:100%;background:var(--g);color:#fff;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:11px;border-radius:10px;transition:background .2s ease,transform .2s ease}
+.sbar-btn:hover{background:var(--g2);transform:translateY(-1px)}
+
+/* ── STICKY CTA (mobile) ── */
+#sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:980;background:var(--g);padding:11px 14px;box-shadow:0 -4px 22px rgba(0,0,0,.28);transform:translateY(100%);transition:transform .38s ease;display:none}
+#sticky-bar.show{transform:translateY(0)}
+#sticky-bar .btn{display:block;width:100%;text-align:center;padding:14px;font-size:.88rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .learn-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .hero-in{grid-template-columns:1fr;gap:32px;padding:72px 24px;text-align:center}
+  .book-wrap{max-width:400px;margin:0 auto}
+  .book-ebook{transform:none}
+  .hero-meta{justify-content:center}
+}
+@media(max-width:768px){
+  .hero-in{grid-template-columns:1fr;gap:36px;padding:64px 20px;text-align:center}
+  .hero-right{order:-1}
+  .book-wrap{max-width:340px;margin:0 auto}
+  .book-ebook{transform:none}
+  .hero-meta{justify-content:center}
+  .sproof-in{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .stat{padding:12px 16px;width:auto}
+  .stat+.stat{border-left:none;border-top:none}
+  .stat:nth-child(2){border-left:1px solid rgba(255,255,255,.2)}
+  .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}
+  .stat:nth-child(4){border-left:1px solid rgba(255,255,255,.2)}
+  .learn-grid{grid-template-columns:1fr}
+  .fw-grid{grid-template-columns:1fr;max-width:420px}
+  .author-in{flex-direction:column;text-align:center;padding:32px 22px;gap:24px}
+  .price-seals{flex-direction:column;gap:14px}
+  #sticky-bar{display:block}
+  body{padding-bottom:70px}
+}
+@media(max-width:480px){
+  .hdr-in{padding:11px 16px}
+  .logo-txt{font-size:1rem}
+  .author-in{border-radius:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     1. HEADER
+══════════════════════════ -->
+<header id="hdr">
+  <div class="hdr-in">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Fazendinha de Quintal" class="logo-img">
+      <div class="logo-txt">
+        Fazendinha de Quintal
+        <span class="logo-sub">E-book Oficial</span>
+      </div>
+    </div>
+    <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="hdr-btn">Comprar Agora</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════
+     2. HERO
+══════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-in">
+    <div class="hero-left">
+      <div class="hero-badge ao d1"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1z"/></svg> E-book Digital — Disponível Agora</div>
+      <h1 class="hero-h1 ao d2">
+        Você ainda depende do supermercado <em>para comer bem?</em>
+      </h1>
+      <p class="hero-sub ao d3">
+        Em semanas você pode ter ovos frescos, saudáveis e sem química — <strong>produzidos por você, no seu próprio quintal.</strong>
+      </p>
+      <div class="ao d4">
+        <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="btn btn-pulse">
+          QUERO COMEÇAR AGORA →
+        </a>
+      </div>
+      <div class="hero-meta ao d5">
+        <div class="hero-meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          4.9 de avaliação
+        </div>
+        <div class="hero-meta-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          70+ páginas
+        </div>
+      </div>
+    </div>
+    <div class="hero-right ao-r d2">
+      <div class="book-wrap">
+        <span class="book-tag">R$ 29,90</span>
+        <div class="book-img-wrap">
+          <img src="ebook.png" class="book-ebook" alt="E-book Criação Fácil — Galinhas Poedeiras Caipiras em Pequenos Espaços" fetchpriority="high" width="1700" height="1383">
+          <div class="book-overlay">
+            <div class="book-badge">
+              <img src="logo hot.png" class="book-badge-logo" alt="Hotmart" width="28" height="28">
+              O e-book sobre galinhas mais vendido da Hotmart
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     3. PROVA SOCIAL
+══════════════════════════ -->
+<section id="sproof">
+  <div class="sproof-in">
+    <div class="stat ao d1">
+      <div class="stat-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M19.6 3H4.4C2.5 3 1 4.5 1 6.4v11.2C1 19.5 2.5 21 4.4 21h15.2c1.9 0 3.4-1.5 3.4-3.4V6.4C23 4.5 21.5 3 19.6 3zM9 15V9l7 3-7 3z"/></svg></div>
+      <div>
+        <div class="stat-n">272 mil</div>
+        <div class="stat-l">Inscritos no YouTube</div>
+      </div>
+    </div>
+    <div class="stat ao d2">
+      <div class="stat-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div>
+        <div class="stat-n">4.9★</div>
+        <div class="stat-l">Avaliação</div>
+      </div>
+    </div>
+    <div class="stat ao d3">
+      <div class="stat-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></div>
+      <div>
+        <div class="stat-n">16</div>
+        <div class="stat-l">Capítulos</div>
+      </div>
+    </div>
+    <div class="stat ao d4">
+      <div class="stat-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+      <div>
+        <div class="stat-n">70+</div>
+        <div class="stat-l">Páginas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section id="forwho">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Este e-book é para você se...</span>
+    <h2 class="sec-h2">Para quem é este e-book?</h2>
+  </div>
+  <div class="fw-grid">
+    <div class="fw-card ao d1">
+      <div class="fw-img"><img src="ovos diversos em uma cesta.jpeg" alt="Ovos caipiras frescos" loading="lazy" width="2000" height="1500"></div>
+      <div class="fw-body">
+        <div class="fw-title">Você paga R$ 18–25 na dúzia de ovos caipiras e não sabe o que está comendo? Este e-book foi feito para você.</div>
+      </div>
+    </div>
+    <div class="fw-card ao d2">
+      <div class="fw-img"><img src="ovos diversos.jpg" alt="Alimentação saudável para a família" loading="lazy" width="960" height="640"></div>
+      <div class="fw-body">
+        <div class="fw-title">Quer oferecer à sua família alimentos saudáveis, sem agrotóxico e sem química, produzidos por você mesmo?</div>
+      </div>
+    </div>
+    <div class="fw-card ao d3">
+      <div class="fw-img"><img src="galinhas nos Ninhos.png" alt="Galinhas no quintal" loading="lazy" width="5100" height="3400"></div>
+      <div class="fw-body">
+        <div class="fw-title">Tem um quintal parado e quer transformá-lo em fonte de alimento saudável — e até renda extra?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI APRENDER -->
+<section id="learn">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Conteúdo completo</span>
+    <h2 class="sec-h2">O que você vai aprender</h2>
+    <p class="sec-p">Conhecimento prático e direto ao ponto para você começar com o pé direito.</p>
+  </div>
+  <div class="learn-grid">
+    <div class="lcard ao d1">
+      <div class="lcard-img"><img src="galinhas nos Ninhos.png" alt="Raças de galinhas" loading="lazy" width="5100" height="3400"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Escolher a raça certa para o seu espaço — e evitar o erro que faz a maioria desistir logo no início.</div>
+      </div>
+    </div>
+    <div class="lcard ao d2">
+      <div class="lcard-img"><img src="pintinhos se aquecendo.png" alt="Fisiologia das aves" loading="lazy" width="1024" height="597"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Saber exatamente quando sua galinha está adoecendo — antes que vire prejuízo.</div>
+      </div>
+    </div>
+    <div class="lcard ao d3">
+      <div class="lcard-img"><img src="esquema rodízio de pastagem.png" alt="Sistema de rodízio de piquetes" loading="lazy" width="1440" height="810"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Construir um galinheiro inteligente que ocupa pouco espaço e mantém suas aves saudáveis e produtivas.</div>
+      </div>
+    </div>
+    <div class="lcard ao d1">
+      <div class="lcard-img"><img src="galinha bebendo água.png" alt="Saúde e vacinação das galinhas" loading="lazy" width="1920" height="1080"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Proteger seu plantel com um guia completo de vacinação e cuidados zoossanitários — sem precisar de veterinário para cada detalhe.</div>
+      </div>
+    </div>
+    <div class="lcard ao d2">
+      <div class="lcard-img"><img src="copo.jpg" alt="Nutrição das aves" loading="lazy" width="1600" height="1600"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Alimentar suas galinhas do jeito certo — e descobrir que elas comem muito mais do que milho.</div>
+      </div>
+    </div>
+    <div class="lcard ao d3">
+      <div class="lcard-img"><img src="cama do galinheiro.jpg" alt="Galinhas super poedeiras" loading="lazy" width="1500" height="1000"></div>
+      <div class="lcard-body">
+        <div class="lcard-title">Maximizar a produção de ovos com as técnicas que mais funcionam em pequenos espaços.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     O QUE ESTÁ DENTRO
+══════════════════════════ -->
+<section id="chapters">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Índice completo</span>
+    <h2 class="sec-h2">O que está dentro do e-book</h2>
+    <p class="sec-p">16 capítulos organizados do básico ao avançado — do planejamento ao primeiro ovo.</p>
+  </div>
+  <div class="chap-grid">
+    <div class="chap-item ao d1"><div class="chap-num">1</div><div class="chap-title">Por que criar galinhas caipiras poedeiras</div></div>
+    <div class="chap-item ao d2"><div class="chap-num">2</div><div class="chap-title">Escolhendo as raças certas para pequenos espaços</div></div>
+    <div class="chap-item ao d3"><div class="chap-num">3</div><div class="chap-title">Entendendo a fisiologia das galinhas poedeiras</div></div>
+    <div class="chap-item ao d4"><div class="chap-num">4</div><div class="chap-title">Planejando seu galinheiro inteligente</div></div>
+    <div class="chap-item ao d1"><div class="chap-num">5</div><div class="chap-title">O sistema de rodízio de piquetes</div></div>
+    <div class="chap-item ao d2"><div class="chap-num">6</div><div class="chap-title">Construindo o galinheiro passo a passo</div></div>
+    <div class="chap-item ao d3"><div class="chap-num">7</div><div class="chap-title">Alimentação e nutrição das penosas</div></div>
+    <div class="chap-item ao d4"><div class="chap-num">8</div><div class="chap-title">Água — o nutriente mais importante</div></div>
+    <div class="chap-item ao d1"><div class="chap-num">9</div><div class="chap-title">Saúde e prevenção de doenças</div></div>
+    <div class="chap-item ao d2"><div class="chap-num">10</div><div class="chap-title">Tabela completa de vacinação</div></div>
+    <div class="chap-item ao d3"><div class="chap-num">11</div><div class="chap-title">Manejo e coleta dos ovos</div></div>
+    <div class="chap-item ao d4"><div class="chap-num">12</div><div class="chap-title">Armazenamento e conservação</div></div>
+    <div class="chap-item ao d1"><div class="chap-num">13</div><div class="chap-title">Mitos e verdades sobre galinhas caipiras</div></div>
+    <div class="chap-item ao d2"><div class="chap-num">14</div><div class="chap-title">Produção para consumo familiar</div></div>
+    <div class="chap-item ao d3"><div class="chap-num">15</div><div class="chap-title">Produção para renda extra</div></div>
+    <div class="chap-item ao d4"><div class="chap-num">16</div><div class="chap-title">Dúvidas frequentes de quem está começando</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     7. DEPOIMENTOS
+══════════════════════════ -->
+<section id="testem">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Depoimentos reais</span>
+    <h2 class="sec-h2">O que dizem nossos alunos</h2>
+  </div>
+  <div class="test-grid" style="max-width:1020px">
+    <div class="tcard ao d1">
+      <div class="tcard-qmark">"</div>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Esse e-book é exatamente o pontapé inicial que eu estava precisando. O esquema que ele mostra deixou claro as etapas que envolvem essa criação. Aprovadíssimo!</p>
+      <div class="tcard-author">
+        <div class="tcard-av"><img src="Jorge Bouéres.jpg" alt="Jorge Bouéres" loading="lazy" width="640" height="640"></div>
+        <div>
+          <div class="tcard-name">Jorge Bouéres</div>
+          <div class="tcard-role">Empresário</div>
+          <div class="tcard-city">São Luís / MA</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard ao d2">
+      <div class="tcard-qmark">"</div>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Como veterinário fiquei satisfeito com a qualidade técnica das informações e o cuidado em destacar a importância dos cuidados zoossanitários.</p>
+      <div class="tcard-author">
+        <div class="tcard-av"><img src="Fabiano Borba.png" alt="Fabiano Borba" loading="lazy" width="1080" height="1080"></div>
+        <div>
+          <div class="tcard-name">Fabiano Borba</div>
+          <div class="tcard-role">Veterinário</div>
+          <div class="tcard-city">Botucatu / SP</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard ao d3">
+      <div class="tcard-qmark">"</div>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Depois de ter crescido comendo os deliciosos ovos que minha avó produzia no quintal, esse e-book me inspirou demais a realizar esse sonho.</p>
+      <div class="tcard-author">
+        <div class="tcard-av"><img src="Jandira Alves.jpg" alt="Jandira Alves" loading="lazy" width="612" height="409" style="object-position:center top"></div>
+        <div>
+          <div class="tcard-name">Jandira Alves</div>
+          <div class="tcard-role">Aposentada</div>
+          <div class="tcard-city">Rio de Janeiro / RJ</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard ao d4">
+      <div class="tcard-qmark">"</div>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">Além de muito preciso nas informações, foi importante para derrubar alguns MITOS que sempre me atrapalhavam na hora de criar minhas galinhas.</p>
+      <div class="tcard-author">
+        <div class="tcard-av"><img src="Márcia Timóteo.png" alt="Márcia Timóteo" loading="lazy" width="1080" height="1080"></div>
+        <div>
+          <div class="tcard-name">Márcia Timóteo</div>
+          <div class="tcard-role">Agricultora Familiar</div>
+          <div class="tcard-city">Belo Horizonte / MG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     ANTES x DEPOIS
+══════════════════════════ -->
+<section id="before-after">
+  <div class="ba-inner">
+    <div class="sec-hdr ao" style="margin-bottom:40px">
+      <span class="sec-eye">A transformação</span>
+      <h2 class="sec-h2">O que muda na sua vida</h2>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-col ba-col-before ao d1">
+        <div class="ba-title">Antes</div>
+        <ul class="ba-list">
+          <li class="ba-item"><span>❌</span>Pagando R$ 18–25 por dúzia de ovos caipiras</li>
+          <li class="ba-item"><span>❌</span>Sem saber o que seu filho está comendo</li>
+          <li class="ba-item"><span>❌</span>Dependendo do supermercado para comer bem</li>
+          <li class="ba-item"><span>❌</span>Quintal parado sem produzir nada</li>
+        </ul>
+      </div>
+      <div class="ba-col ba-col-after ao d2">
+        <div class="ba-title">Depois</div>
+        <ul class="ba-list">
+          <li class="ba-item"><span>✅</span>Produzindo seus próprios ovos frescos e saudáveis</li>
+          <li class="ba-item"><span>✅</span>Sabendo exatamente o que sua família come</li>
+          <li class="ba-item"><span>✅</span>Com autonomia alimentar no seu próprio quintal</li>
+          <li class="ba-item"><span>✅</span>Transformando um espaço pequeno em fonte de alimento e renda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     8. SOBRE O AUTOR
+══════════════════════════ -->
+<section id="author">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Quem criou este e-book</span>
+    <h2 class="sec-h2">Sobre o Autor</h2>
+  </div>
+  <div class="author-in ao d1">
+    <div class="author-ph">
+      <img src="perfil augusto 2.jpg" alt="Augusto Viana" loading="lazy" width="1792" height="2390">
+    </div>
+    <div>
+      <span class="author-tag">Jornalista &amp; Produtor Rural</span>
+      <h3 class="author-name">Augusto Viana</h3>
+      <p class="author-bio">
+        Augusto Viana é jornalista e produtor rural com mais de 16 anos de experiência. Criador do canal <strong>Fazendinha de Quintal</strong> (272 mil inscritos), apresentador dos programas <em>Rural Contemporâneo</em> e <em>Dia de Campo na TV</em> (Embrapa e Ministério do Desenvolvimento Agrário). Este e-book reúne anos de prática e pesquisa em produção caipira em pequenos espaços.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     9. PREÇO E CTA
+══════════════════════════ -->
+<section id="price">
+  <div style="max-width:1180px;margin:0 auto">
+    <p class="price-anchor ao">
+      São 16 anos de prática em campo, erros, acertos e pesquisa — condensados em um e-book que você lê em uma tarde. E por menos do que você gasta numa dúzia de ovos caipiras no mercado, você aprende a produzir os seus próprios para sempre.
+    </p>
+    <div class="ao d1">
+      <div class="price-launch">Oferta de Lançamento</div>
+      <div class="price-lbl">De <span class="price-old">R$ 49,90</span> por apenas</div>
+      <div class="price-val">R$ 29,90</div>
+    </div>
+    <p class="price-inst ao d2">ou 7x de R$ 4,27 no cartão</p>
+    <p class="price-ctx ao d2">Menos do que você gasta numa dúzia de ovos caipiras no supermercado — e o conhecimento dura para sempre.</p>
+    <div class="price-btn-wrap ao d3">
+      <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="btn btn-white btn-pulse">
+        SIM, QUERO ESTE E-BOOK →
+      </a>
+    </div>
+    <div class="price-seals ao d4">
+      <div class="price-seal">✅ Acesso Imediato</div>
+      <div class="price-seal">🔒 Garantia 7 dias</div>
+      <div class="price-seal">📱 Leia em qualquer dispositivo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     10. GARANTIA
+══════════════════════════ -->
+<section id="guarantee">
+  <div class="guar-in ao">
+    <div class="guar-ico">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="42" cy="42" r="42" fill="#f0fdf4"/>
+        <path d="M42 11L18 24V44C18 58 29 71 42 74C55 71 66 58 66 44V24L42 11Z" fill="#1e5e32"/>
+        <path d="M33 42L39.5 48.5L53 35" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 class="guar-h2">Garantia Incondicional de 7 Dias</h2>
+    <p class="guar-txt">
+      Você tem 7 dias de garantia incondicional. Adquira o e-book, mergulhe no conteúdo, e caso não fique satisfeito, devolvemos <strong>100% do seu investimento</strong> — sem perguntas, sem burocracia.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     11. FAQ
+══════════════════════════ -->
+<section id="faq">
+  <div class="sec-hdr ao">
+    <span class="sec-eye">Dúvidas frequentes</span>
+    <h2 class="sec-h2">Perguntas e Respostas</h2>
+  </div>
+  <div class="faq-list">
+    <div class="fitem ao d1">
+      <div class="fq">
+        <span class="fq-txt">Preciso ter muito espaço para criar galinhas?</span>
+        <span class="fq-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </div>
+      <div class="fa">
+        <div class="fa-in">Não! O e-book é especialmente pensado para pequenos espaços. Com o sistema de rodízio de piquetes apresentado no material, é possível criar galinhas de forma saudável e sustentável mesmo em quintais compactos.</div>
+      </div>
+    </div>
+    <div class="fitem ao d2">
+      <div class="fq">
+        <span class="fq-txt">Funciona em quintal de apartamento ou casa pequena?</span>
+        <span class="fq-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </div>
+      <div class="fa">
+        <div class="fa-in">O conteúdo foi desenvolvido pensando justamente em pessoas que vivem na cidade com espaços reduzidos. Se você tem um quintal — mesmo que pequeno — este e-book tem tudo que você precisa para começar.</div>
+      </div>
+    </div>
+    <div class="fitem ao d3">
+      <div class="fq">
+        <span class="fq-txt">Em quanto tempo recebo o e-book após a compra?</span>
+        <span class="fq-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </div>
+      <div class="fa">
+        <div class="fa-in">O acesso é imediato! Assim que sua compra for confirmada, você receberá um e-mail com o link para download em PDF. Você pode começar a ler em menos de 5 minutos.</div>
+      </div>
+    </div>
+    <div class="fitem ao d4">
+      <div class="fq">
+        <span class="fq-txt">Como funciona a garantia de 7 dias?</span>
+        <span class="fq-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+      </div>
+      <div class="fa">
+        <div class="fa-in">Se por qualquer motivo você não ficar satisfeito nos primeiros 7 dias após a compra, basta entrar em contato e faremos o reembolso integral do valor pago. Sem questionamentos, sem burocracia — simples assim.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     12. CTA FINAL
+══════════════════════════ -->
+<section id="cta-final">
+  <div style="max-width:1180px;margin:0 auto">
+    <h2 class="cf-h2 ao">O quintal que você tem já é suficiente. O conhecimento que falta está aqui.</h2>
+    <p class="cf-sub ao d1">Comece hoje. Em semanas você já pode ter ovos frescos, saudáveis e produzidos por você.</p>
+    <div class="cf-btn-w ao d2">
+      <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="btn btn-pulse">
+        GARANTIR MINHA CÓPIA AGORA →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     13. FOOTER
+══════════════════════════ -->
+<footer id="footer">
+  <p class="footer-p">Copyright &copy; 2026 Fazendinha de Quintal. Todos os direitos reservados.</p>
+</footer>
+
+<!-- STICKY SIDEBAR (desktop) -->
+<div id="sticky-sidebar">
+  <button id="sbar-close" class="sbar-close" aria-label="Fechar">✕</button>
+  <img src="ebook.png" alt="E-book Criação Fácil" class="sbar-img" width="1700" height="1383">
+  <span class="sbar-label">Oferta de Lançamento</span>
+  <div class="sbar-old">R$ 49,90</div>
+  <div class="sbar-price">R$ 29,90</div>
+  <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="sbar-btn">COMPRAR AGORA →</a>
+</div>
+
+<!-- STICKY CTA BAR (mobile) -->
+<div id="sticky-bar">
+  <a href="https://pay.hotmart.com/X82950292Y?hotfeature=51" class="btn">
+    COMPRAR AGORA →
+  </a>
+</div>
+
+<script>
+(function(){
+
+  /* ─── HERO ANIMATIONS (auto-trigger on load) ─── */
+  function activateHero(){
+    var els = document.querySelectorAll('#hero .ao, #hero .ao-r');
+    els.forEach(function(el){ el.classList.add('v'); });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(activateHero, 80); });
+  } else {
+    setTimeout(activateHero, 80);
+  }
+
+  /* ─── INTERSECTION OBSERVER ─── */
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('v');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.ao,.ao-r').forEach(function(el){
+    if(!el.closest('#hero')) obs.observe(el);
+  });
+
+  /* ─── STICKY SIDEBAR (desktop) ─── */
+  var sbar = document.getElementById('sticky-sidebar');
+  var sbarClose = document.getElementById('sbar-close');
+  var sbarDismissed = false;
+  function checkSbar(){
+    if(sbarDismissed || window.innerWidth < 1024) return;
+    var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    sbar.classList.toggle('show', pct >= 0.5);
+  }
+  sbarClose.addEventListener('click', function(){
+    sbarDismissed = true;
+    sbar.classList.remove('show');
+  });
+  window.addEventListener('scroll', checkSbar, {passive:true});
+  window.addEventListener('resize', checkSbar, {passive:true});
+
+  /* ─── FAQ ACCORDION ─── */
+  document.querySelectorAll('.fitem').forEach(function(item){
+    item.querySelector('.fq').addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.fitem').forEach(function(i){ i.classList.remove('open'); });
+      if(!open) item.classList.add('open');
+    });
+  });
+
+  /* ─── STICKY CTA BAR (mobile) ─── */
+  var bar = document.getElementById('sticky-bar');
+  window.addEventListener('scroll', function(){
+    bar.classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
